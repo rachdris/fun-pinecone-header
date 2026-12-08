@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- A design mockup, not the live site: keep it out of search results. -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Pinecone by Stanford: free personal finance education from the Stanford Initiative for Financial Decision-Making." />
+<meta name="theme-color" content="#8C1515" />
+<title>Pinecone by Stanford | Money questions, answered</title>
+<link rel="preload" href="fonts/SourceSans3-var.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+  /* Warm-palette home page mockup. Stanford Cardinal for the top bar, logo
+     and section labels; Palo Alto for buttons and links; Bay, Sand and Fog
+     as fills with black text; Driftwood for lines. */
+  @font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-var.woff2") format("woff2");
+    font-weight:400 700;font-style:normal;font-display:swap}
+  :root{color-scheme:only light;
+    --cardinal:#8C1515;--paloalto:#1B6D5F;--bay:#6FA287;--sand:#D2BA92;--fog:#DAD7CB;
+    --driftwood:#B6B1A9;--ink:#231F20;--muted:#4A4640;--muted2:#3D3A35;--warm:#F4F2EC;--white:#FFFFFF;
+    --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:80px}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--paloalto)}a:hover{color:var(--ink)}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--paloalto);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(32px,env(safe-area-inset-left,0px));
+    padding-right:max(32px,env(safe-area-inset-right,0px))}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cardinal)}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:8px;
+    background:var(--paloalto);color:var(--white);text-decoration:none;font:700 15px/1 var(--sans);cursor:pointer}
+  .btn:hover{background:var(--ink);color:var(--white)}
+
+  /* Top bar and header */
+  .sbar{background:var(--cardinal);color:var(--white);font-size:13px;font-weight:600}
+  .sbar .wrap{padding-block:6px}
+  header{border-bottom:1px solid var(--fog)}
+  header .wrap{display:flex;align-items:center;gap:40px;min-height:72px;padding-block:10px}
+  .logo{display:flex;align-items:center;gap:8px;color:var(--cardinal);text-decoration:none;font-weight:800;font-size:21px;letter-spacing:.02em}
+  .logo:hover{color:var(--cardinal)}
+  .nav{display:flex;gap:28px;font-size:16px;font-weight:600}
+  .nav a{color:var(--ink);text-decoration:none}
+  .nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  header .btn{margin-left:auto}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:var(--warm);--fall:720px}
+  .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:72px 80px}
+  .hcopy{display:flex;flex-direction:column;gap:22px;min-width:0}
+  h1{margin:0;font-size:clamp(42px,6vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+  h1 span{color:var(--paloalto)}
+  .lede{margin:0;max-width:34em;font-size:19px;line-height:1.5;color:var(--muted)}
+  .search{display:flex;gap:8px;padding:6px;background:var(--white);border:1.5px solid var(--driftwood);border-radius:12px;max-width:520px}
+  .search:focus-within{border-color:var(--paloalto)}
+  .search input{flex:1;min-width:0;border:0;outline:none;padding:0 12px;font:17px var(--sans);color:var(--ink);background:transparent}
+  .try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+  .try>span{color:var(--muted);margin-right:2px}
+  .chip{padding:7px 13px;border-radius:999px;background:var(--white);border:1px solid var(--fog);color:var(--ink);text-decoration:none;font-weight:600}
+  .chip:hover{border-color:var(--paloalto);color:var(--ink)}
+  .art{position:relative;min-height:470px}
+  .photo{margin-left:auto;width:78%;aspect-ratio:4/5;max-height:470px;border-radius:20px;background:var(--sand);
+    display:flex;align-items:flex-start;justify-content:flex-end;text-align:right;padding:24px;font-size:15px;font-weight:600;color:var(--ink)}
+  .card{position:absolute;left:0;bottom:0;width:340px;max-width:100%;background:var(--white);border-radius:18px;padding:22px;
+    box-shadow:0 18px 40px rgba(35,31,32,.16);display:flex;flex-direction:column;gap:14px}
+  .tag{align-self:flex-start;padding:3px 9px;border-radius:6px;background:var(--sand);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .card h2{margin:0;font-size:22px;line-height:1.2;font-weight:800}
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{background:var(--warm);border-radius:10px;padding:9px 12px}
+  .tile small{display:block;font-size:12px;color:var(--muted)}
+  .tile b{font-size:17px}
+  .payrow{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;margin-bottom:8px}
+  .payrow output{font-size:17px;font-weight:800;color:var(--paloalto)}
+  .card input[type=range]{width:100%;margin:0;accent-color:var(--paloalto)}
+  .result{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:var(--bay);border-radius:12px;padding:12px 16px}
+  .result small{display:block;font-size:13px;font-weight:600}
+  .result strong{display:block;font-size:28px;line-height:1.1;font-weight:800}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:48px}
+  .bars i{width:9px;border-radius:2px 2px 0 0;background:var(--ink)}
+  .cnote{margin:0;font-size:13px;color:var(--muted)}
+
+  /* Intro. Phase 0: questions fall and pile up. 1: the headline arrives.
+     2: the pile fades and the rest of the hero comes in, one group at a time.
+     3: done. The page starts at 3, so without JavaScript (or with reduced
+     motion) the hero is simply there. Opacity only, so nothing below moves. */
+  .in,h1{transition:opacity .6s ease,transform .6s ease}
+  .hero[data-phase="0"] .in,.hero[data-phase="1"] .in{opacity:0;transform:translateY(14px)}
+  .hero[data-phase="0"] h1{opacity:0;transform:translateY(18px)}
+  .hero[data-phase="2"] .d1{transition-delay:.15s}
+  .hero[data-phase="2"] .d2{transition-delay:.3s}
+  .hero[data-phase="2"] .d3{transition-delay:.45s}
+  .hero[data-phase="2"] .d4{transition-delay:.6s}
+  .hero[data-phase="2"] .d5{transition-delay:.4s}
+  .pile{position:absolute;inset:0;pointer-events:none;transition:opacity .7s ease}
+  .hero[data-phase="2"] .pile{opacity:0}
+  .hero[data-phase="3"] .pile{display:none}
+  .q{position:absolute;white-space:nowrap;padding:9px 15px;border-radius:999px;font-size:16px;font-weight:700;
+    box-shadow:0 4px 10px rgba(35,31,32,.12);transform:rotate(var(--r));animation:fall .95s cubic-bezier(.45,0,.75,.4) both}
+  .q.f0{background:var(--bay)}.q.f1{background:var(--sand)}.q.f2{background:var(--white)}.q.f3{background:var(--fog)}
+  .q.f4{background:var(--paloalto);color:var(--white)}
+  @keyframes fall{
+    0%{transform:translateY(calc(-1 * var(--fall))) rotate(0deg)}
+    78%{transform:translateY(0) rotate(var(--r))}
+    88%{transform:translateY(-14px) rotate(var(--r))}
+    100%{transform:translateY(0) rotate(var(--r))}
+  }
+  .skip{position:absolute;right:16px;bottom:14px;z-index:3;min-height:36px;padding:0 14px;border-radius:999px;
+    border:1px solid var(--driftwood);background:var(--white);color:var(--ink);font:600 13px/1 var(--sans);cursor:pointer}
+
+  /* Tools */
+  .band{padding-block:80px}
+  .bhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px}
+  .bhead>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+  h2.big{margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+  .bhead p{margin:0;font-size:18px;color:var(--muted)}
+  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .tool{border-radius:16px;padding:28px;min-height:230px;display:flex;flex-direction:column;gap:12px}
+  .tool h3{margin:0;font-size:26px;line-height:1.15;font-weight:800}
+  .tool p{margin:0;font-size:16px;line-height:1.45}
+  .tool a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;
+    border-radius:8px;background:var(--white);color:var(--ink);text-decoration:none;font-weight:700}
+  .tool a:hover{background:var(--ink);color:var(--white)}
+
+  /* Topics */
+  .topicsband{background:var(--fog)}
+  .topicsband .bhead p{color:var(--muted2)}
+  .more{font-weight:700;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+  .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;margin:0;padding:0;list-style:none}
+  .topics li{display:flex;align-items:center;gap:18px;padding-block:20px;border-top:1.5px solid var(--driftwood)}
+  .num{flex:none;width:44px;height:44px;border-radius:10px;background:var(--white);display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;color:var(--cardinal)}
+  .topics div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .topics h3{margin:0;font-size:20px;font-weight:800}
+  .topics p{margin:0;font-size:15.5px;line-height:1.4;color:var(--muted2)}
+  .go{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;
+    color:var(--ink);text-decoration:none;font-size:18px}
+  .go:hover{background:var(--ink);color:var(--white)}
+
+  footer{background:var(--ink);color:var(--white)}
+  footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+  footer b{display:block;font-weight:800;font-size:18px;letter-spacing:.02em}
+  footer span{font-size:14px;color:var(--fog)}
+  footer nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+  footer a{color:var(--white)}footer a:hover{color:var(--fog)}
+
+  @media (max-width:860px){
+    .hgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+    .tools{grid-template-columns:minmax(0,1fr)}
+    .art{min-height:0;display:flex;flex-direction:column}
+    .photo{width:100%;aspect-ratio:4/3;max-height:none}
+    .card{position:relative;width:auto;margin:-80px 16px 0}
+    .hero{--fall:1300px}
+    .q{font-size:14px;padding:7px 12px}
+    .qx{display:none}
+  }
+  @media (max-width:700px){
+    .topics{grid-template-columns:minmax(0,1fr)}
+    .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+    .nav{display:none}
+    header .wrap{gap:20px}
+  }
+  @media (prefers-reduced-motion:reduce){.in,h1,.pile{transition:none}.q{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="sbar"><div class="wrap">Stanford University</div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg aria-hidden="true" width="22" height="26" viewBox="0 0 20 26"><path d="M10 1.5c4 2.6 6.2 6.6 6.2 11.2C16.2 19 13.6 23.3 10 25 6.4 23.3 3.8 19 3.8 12.7 3.8 8.1 6 4.1 10 1.5Z" fill="currentColor"/><path d="M4.4 9.5 10 12.8l5.6-3.3M4.1 15.2 10 18.6l5.9-3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PINECONE
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#topics">Topics</a>
+      <a href="#tools">Tools</a>
+      <a href="#">About</a>
+    </nav>
+    <a class="btn" href="#">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>
+      Search
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero" data-phase="3">
+  <script>
+    /* Start the intro before first paint, so the finished hero never flashes. */
+    (function(){var h=document.getElementById("hero");
+      if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) h.setAttribute("data-phase","0")})();
+  </script>
+  <div class="pile" aria-hidden="true">
+    <span class="q f0" style="left:2%;bottom:14px;--r:-4deg;animation-delay:0s">How much should I save each month?</span>
+    <span class="q f1 qx" style="left:24%;bottom:10px;--r:3deg;animation-delay:.13s">Is my credit score good?</span>
+    <span class="q f2" style="left:43%;bottom:16px;--r:-2deg;animation-delay:.26s">Should I pay off debt or invest?</span>
+    <span class="q f3" style="left:64%;bottom:12px;--r:5deg;animation-delay:.39s">What is a 401(k) match?</span>
+    <span class="q f4 qx" style="left:82%;bottom:14px;--r:-6deg;animation-delay:.52s">Rent or buy?</span>
+    <span class="q f0" style="left:10%;bottom:62px;--r:4deg;animation-delay:.65s">How does inflation affect my savings?</span>
+    <span class="q f1" style="left:36%;bottom:64px;--r:-3deg;animation-delay:.78s">When can I retire?</span>
+    <span class="q f2 qx" style="left:53%;bottom:60px;--r:2deg;animation-delay:.91s">What is an emergency fund?</span>
+    <span class="q f3" style="left:74%;bottom:66px;--r:-4deg;animation-delay:1.04s">Roth or traditional?</span>
+    <span class="q f4 qx" style="left:18%;bottom:112px;--r:-2deg;animation-delay:1.17s">What does APR mean?</span>
+    <span class="q f0" style="left:44%;bottom:110px;--r:6deg;animation-delay:1.3s">How do tax brackets work?</span>
+    <span class="q f1 qx" style="left:66%;bottom:114px;--r:-5deg;animation-delay:1.43s">Where do I even start?</span>
+    <span class="q f2 qx" style="left:30%;bottom:158px;--r:3deg;animation-delay:1.56s">Is a CD worth it?</span>
+    <span class="q f3" style="left:52%;bottom:160px;--r:-3deg;animation-delay:1.69s">How does compound interest work?</span>
+  </div>
+  <button type="button" class="skip" id="skip">Replay intro</button>
+
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <p class="eyebrow in d1">Stanford Initiative for Financial Decision-Making</p>
+      <h1>Money questions, <span>answered.</span></h1>
+      <p class="lede in d2">Free personal finance education from Stanford. Clear explanations, and tools that run on your own numbers.</p>
+      <form class="search in d3" role="search" onsubmit="return false">
+        <label class="sr" for="q">Search Pinecone</label>
+        <input id="q" type="search" placeholder="Search a money question, topic or tool" />
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="try in d4">
+        <span>Try</span>
+        <a class="chip" href="#">Emergency fund</a>
+        <a class="chip" href="#">401(k) match</a>
+        <a class="chip" href="#">Rent or buy</a>
+        <a class="chip" href="#">Credit score</a>
+        <a class="chip" href="#">Inflation</a>
+      </div>
+    </div>
+
+    <div class="art in d5">
+      <div class="photo">Photo or illustration: a person at a kitchen table with a laptop and a cup of coffee</div>
+      <div class="card">
+        <span class="tag">Debt payoff calculator</span>
+        <h2>When will I pay off my debt?</h2>
+        <div class="tiles">
+          <div class="tile"><small>Card balance</small><b>$5,000</b></div>
+          <div class="tile"><small>Interest rate</small><b>20% APR</b></div>
+        </div>
+        <div>
+          <div class="payrow"><label for="pay">Monthly payment</label><output id="payout" for="pay">$200</output></div>
+          <input id="pay" type="range" min="100" max="500" step="10" value="200" />
+        </div>
+        <div class="result" aria-live="polite">
+          <div><small>Debt free in</small><strong id="free">2 yrs 9 mos</strong></div>
+          <div class="bars" id="bars" aria-hidden="true"></div>
+        </div>
+        <p class="cnote">Interest adds <span id="intr">$1,522</span> over that time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tools">
+  <div class="wrap">
+    <div class="bhead">
+      <div>
+        <p class="eyebrow">Tools</p>
+        <h2 class="big">Try it with your own numbers</h2>
+        <p>Everything calculates in your browser. Nothing you enter is saved or sent.</p>
+      </div>
+      <a class="btn" href="#">See all tools</a>
+    </div>
+    <div class="tools">
+      <div class="tool" style="background:var(--bay)">
+        <h3>Savings calculator</h3>
+        <p>See how regular deposits add up, and what inflation does to them.</p>
+        <a href="#">Try it <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="tool" style="background:var(--sand)">
+        <h3>Debt payoff calculator</h3>
+        <p>Find your debt-free date, and what a bigger payment saves in interest.</p>
+        <a href="#">Try it <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="tool" style="background:var(--fog)">
+        <h3>Retirement savings calculator</h3>
+        <p>Estimate how much you need to retire, then how much to save each year.</p>
+        <a href="#">Try it <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band topicsband" id="topics">
+  <div class="wrap">
+    <div class="bhead">
+      <div>
+        <p class="eyebrow">Browse by topic</p>
+        <h2 class="big">Find answers by topic</h2>
+        <p>Six topics, numbered in the order they build on each other.</p>
+      </div>
+      <a class="more" href="#">See all topics <span aria-hidden="true">→</span></a>
+    </div>
+    <ol class="topics">
+      <li><span class="num">01</span><div><h3>Finance fundamentals</h3><p>Compound interest, inflation and the time value of money.</p></div><a class="go" href="#" aria-label="Open Finance fundamentals">→</a></li>
+      <li><span class="num">02</span><div><h3>Money management</h3><p>Where your money goes each month, and how to decide that on purpose.</p></div><a class="go" href="#" aria-label="Open Money management">→</a></li>
+      <li><span class="num">03</span><div><h3>Saving</h3><p>Building a cushion so an ordinary bad week does not turn into debt.</p></div><a class="go" href="#" aria-label="Open Saving">→</a></li>
+      <li><span class="num">04</span><div><h3>Borrowing</h3><p>Using credit well, and what to do when payments stop leaving room.</p></div><a class="go" href="#" aria-label="Open Borrowing">→</a></li>
+      <li><span class="num">05</span><div><h3>Introduction to investing</h3><p>What investing is, what the accounts do, and how to start.</p></div><a class="go" href="#" aria-label="Open Introduction to investing">→</a></li>
+      <li><span class="num">06</span><div><h3>Planning for retirement</h3><p>How much to put away, where to put it, and how to tell if you are on track.</p></div><a class="go" href="#" aria-label="Open Planning for retirement">→</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>PINECONE</b><span>Free personal finance education from the Stanford Initiative for Financial Decision-Making.</span></div>
+    <nav aria-label="Footer"><a href="#topics">Topics</a><a href="#tools">Tools</a><a href="#">About IFDM</a></nav>
+  </div>
+</footer>
+
+<script>
+/* Intro timing: the last question lands at about 2.75s, the headline follows,
+   then the pile fades as the rest of the hero comes in. */
+(function(){
+  var hero=document.getElementById("hero"), skip=document.getElementById("skip"), pile=hero.querySelector(".pile"), timers=[];
+  function set(p){hero.setAttribute("data-phase",String(p));skip.textContent=p<3?"Skip intro":"Replay intro"}
+  function clear(){timers.forEach(clearTimeout);timers=[]}
+  function play(){clear();set(0);
+    /* Restart the falling animation by re-inserting the pile. */
+    var fresh=pile.cloneNode(true);pile.parentNode.replaceChild(fresh,pile);pile=fresh;
+    timers.push(setTimeout(function(){set(1)},2900));
+    timers.push(setTimeout(function(){set(2)},3900));
+    timers.push(setTimeout(function(){set(3)},5200));
+  }
+  skip.addEventListener("click",function(){ if(hero.getAttribute("data-phase")!=="3"){clear();set(3)} else play() });
+  if(hero.getAttribute("data-phase")==="0") play(); else set(3);
+})();
+
+/* Debt payoff card: $5,000 at 20% APR, monthly payment from the slider.
+   Months = -ln(1 - rP/A) / ln(1 + r), rounded up; the last payment is smaller. */
+(function(){
+  var P=5000, r=0.20/12, s=document.getElementById("pay");
+  var out=document.getElementById("payout"), free=document.getElementById("free"), bars=document.getElementById("bars"), intr=document.getElementById("intr");
+  function bal(k,A){var g=Math.pow(1+r,k);return Math.max(0,P*g-A*(g-1)/r)}
+  function draw(){
+    var A=Number(s.value), m=Math.ceil(-Math.log(1-r*P/A)/Math.log(1+r)), y=Math.floor(m/12), mo=m%12, parts=[];
+    if(y) parts.push(y+(y===1?" yr":" yrs")); if(mo) parts.push(mo+(mo===1?" mo":" mos"));
+    out.textContent="$"+A; free.textContent=parts.join(" ");
+    intr.textContent="$"+Math.round(A*(m-1)+bal(m-1,A)*(1+r)-P).toLocaleString("en-US");
+    var h="";for(var i=0;i<6;i++){h+='<i style="height:'+Math.max(4,Math.round(bal(Math.round(m*i/6),A)/P*48))+'px"></i>'}
+    bars.innerHTML=h;
+  }
+  s.addEventListener("input",draw); draw();
+})();
+</script>
+</body>
+</html>
